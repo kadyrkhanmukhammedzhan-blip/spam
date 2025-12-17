@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор кодов</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #f1f1f1;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #00dbde, #fc00ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        @media (min-width: 992px) {
+            .app-container {
+                flex-direction: row;
+            }
+        }
+
+        .settings-panel {
+            background-color: rgba(30, 30, 46, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            flex: 1;
+        }
+
+        .result-panel {
+            background-color: rgba(30, 30, 46, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            flex: 1;
+        }
+
+        .panel-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: #00dbde;
+        }
+
+        .setting-group {
+            margin-bottom: 25px;
+        }
+
+        .setting-title {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: #e0e0e0;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .slider-value {
+            font-weight: bold;
+            color: #fc00ff;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            height: 8px;
+            -webkit-appearance: none;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #00dbde;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 219, 222, 0.5);
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .checkbox-label:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .checkbox-label input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 14px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .btn-generate {
+            background: linear-gradient(90deg, #00dbde, #0099ff);
+            color: white;
+        }
+
+        .btn-generate:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 219, 222, 0.4);
+        }
+
+        .btn-copy {
+            background: linear-gradient(90deg, #fc00ff, #ff0066);
+            color: white;
+        }
+
+        .btn-copy:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(252, 0, 255, 0.4);
+        }
+
+        .code-display {
+            background-color: rgba(10, 10, 20, 0.9);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.8rem;
+            text-align: center;
+            word-break: break-all;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00ff9d;
+        }
+
+        .history-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #e0e0e0;
+        }
+
+        .history-list {
+            list-style-type: none;
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .history-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .history-list::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 3px;
+        }
+
+        .history-list::-webkit-scrollbar-thumb {
+            background: #00dbde;
+            border-radius: 3px;
+        }
+
+        .history-item {
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid #fc00ff;
+        }
+
+        .history-item .time {
+            font-size: 0.8rem;
+            color: #aaa;
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 219, 222, 0.9);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.5s;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 120px;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00dbde;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .code-display {
+                font-size: 1.4rem;
+                padding: 20px;
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+            
+            .stat-box {
+                min-width: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-code"></i> Генератор случайных кодов</h1>
+            <p class="subtitle">Создавайте безопасные случайные коды для различных целей: проверки систем, тестирования, защиты данных и других задач.</p>
+        </header>
+
+        <div class="app-container">
+            <div class="settings-panel">
+                <h2 class="panel-title"><i class="fas fa-sliders-h"></i> Настройки генерации</h2>
+                
+                <div class="setting-group">
+                    <div class="setting-title">Длина кода: <span class="slider-value" id="lengthValue">12</span> символов</div>
+                    <div class="slider-container">
+                        <input type="range" id="lengthSlider" min="4" max="64" value="12">
+                    </div>
+                </div>
+                
+                <div class="setting-group">
+                    <div class="setting-title">Типы символов:</div>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="uppercase" checked>
+                            Заглавные буквы (A-Z)
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="lowercase" checked>
+                            Строчные буквы (a-z)
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="numbers" checked>
+                            Цифры (0-9)
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="symbols">
+                            Спецсимволы (!@#$%^&*)
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="buttons">
+                    <button class="btn btn-generate" id="generateBtn">
+                        <i class="fas fa-bolt"></i> Сгенерировать код
+                    </button>
+                    <button class="btn btn-copy" id="copyBtn">
+                        <i class="far fa-copy"></i> Копировать код
+                    </button>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-box">
+                        <div class="stat-value" id="totalGenerated">0</div>
+                        <div class="stat-label">Сгенерировано</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="totalCopied">0</div>
+                        <div class="stat-label">Скопировано</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="charsTotal">0</div>
+                        <div class="stat-label">Символов всего</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="result-panel">
+                <h2 class="panel-title"><i class="fas fa-key"></i> Сгенерированный код</h2>
+                
+                <div class="code-display" id="codeDisplay">
+                    Нажмите "Сгенерировать код"
+                </div>
+                
+                <h3 class="history-title"><i class="fas fa-history"></i> История кодов</h3>
+                <ul class="history-list" id="historyList">
+                    <!-- История будет заполняться через JS -->
+                </ul>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Генератор случайных кодов &copy; 2023 | Используйте сгенерированные коды ответственно</p>
+            <p>Все коды создаются локально в вашем браузере и никуда не передаются</p>
+        </footer>
+    </div>
+    
+    <div class="notification" id="notification">Текст уведомления</div>
+
+    <script>
+        // Элементы DOM
+        const lengthSlider = document.getElementById('lengthSlider');
+        const lengthValue = document.getElementById('lengthValue');
+        const uppercaseCheckbox = document.getElementById('uppercase');
+        const lowercaseCheckbox = document.getElementById('lowercase');
+        const numbersCheckbox = document.getElementById('numbers');
+        const symbolsCheckbox = document.getElementById('symbols');
+        const generateBtn = document.getElementById('generateBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const codeDisplay = document.getElementById('codeDisplay');
+        const historyList = document.getElementById('historyList');
+        const notification = document.getElementById('notification');
+        const totalGeneratedEl = document.getElementById('totalGenerated');
+        const totalCopiedEl = document.getElementById('totalCopied');
+        const charsTotalEl = document.getElementById('charsTotal');
+        
+        // Статистика
+        let totalGenerated = 0;
+        let totalCopied = 0;
+        let charsTotal = 0;
+        let codeHistory = [];
+        
+        // Обновление статистики
+        function updateStats() {
+            totalGeneratedEl.textContent = totalGenerated;
+            totalCopiedEl.textContent = totalCopied;
+            charsTotalEl.textContent = charsTotal;
+        }
+        
+        // Инициализация из localStorage
+        function loadFromStorage() {
+            const savedStats = localStorage.getItem('codeGeneratorStats');
+            if (savedStats) {
+                const stats = JSON.parse(savedStats);
+                totalGenerated = stats.totalGenerated || 0;
+                totalCopied = stats.totalCopied || 0;
+                charsTotal = stats.charsTotal || 0;
+            }
+            
+            const savedHistory = localStorage.getItem('codeHistory');
+            if (savedHistory) {
+                codeHistory = JSON.parse(savedHistory);
+                renderHistory();
+            }
+            
+            updateStats();
+        }
+        
+        // Сохранение в localStorage
+        function saveToStorage() {
+            const stats = {
+                totalGenerated,
+                totalCopied,
+                charsTotal
+            };
+            localStorage.setItem('codeGeneratorStats', JSON.stringify(stats));
+            localStorage.setItem('codeHistory', JSON.stringify(codeHistory));
+        }
+        
+        // Обновление значения слайдера
+        lengthSlider.addEventListener('input', function() {
+            lengthValue.textContent = this.value;
+        });
+        
+        // Показ уведомления
+        function showNotification(message) {
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(function() {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Генерация случайного кода
+        function generateCode() {
+            const length = parseInt(lengthSlider.value);
+            const includeUppercase = uppercaseCheckbox.checked;
+            const includeLowercase = lowercaseCheckbox.checked;
+            const includeNumbers = numbersCheckbox.checked;
+            const includeSymbols = symbolsCheckbox.checked;
+            
+            // Проверка, что выбран хотя бы один тип символов
+            if (!includeUppercase && !includeLowercase && !includeNumbers && !includeSymbols) {
+                showNotification('Выберите хотя бы один тип символов!');
+                return;
+            }
+            
+            // Наборы символов
+            const uppercaseChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const lowercaseChars = 'abcdefghijklmnopqrstuvwxyz';
+            const numberChars = '0123456789';
+            const symbolChars = '!@#$%^&*()_+-=[]{}|;:,.<>?';
+            
+            // Создание доступных символов на основе выбора
+            let availableChars = '';
+            if (includeUppercase) availableChars += uppercaseChars;
+            if (includeLowercase) availableChars += lowercaseChars;
+            if (includeNumbers) availableChars += numberChars;
+            if (includeSymbols) availableChars += symbolChars;
+            
+            // Генерация кода
+            let code = '';
+            for (let i = 0; i < length; i++) {
+                const randomIndex = Math.floor(Math.random() * availableChars.length);
+                code += availableChars[randomIndex];
+            }
+            
+            // Обновление статистики
+            totalGenerated++;
+            charsTotal += length;
+            
+            // Сохранение в историю
+            const historyItem = {
+                code,
+                timestamp: new Date().toLocaleTimeString(),
+                length
+            };
+            
+            codeHistory.unshift(historyItem);
+            if (codeHistory.length > 10) {
+                codeHistory = codeHistory.slice(0, 10);
+            }
+            
+            // Обновление интерфейса
+            codeDisplay.textContent = code;
+            renderHistory();
+            updateStats();
+            saveToStorage();
+            
+            showNotification('Код успешно сгенерирован!');
+        }
+        
+        // Копирование кода в буфер обмена
+        function copyCode() {
+            const code = codeDisplay.textContent;
+            
+            // Проверка, есть ли что копировать
+            if (code === 'Нажмите "Сгенерировать код"') {
+                showNotification('Сначала сгенерируйте код!');
+                return;
+            }
+            
+            // Используем Clipboard API
+            navigator.clipboard.writeText(code)
+                .then(() => {
+                    totalCopied++;
+                    updateStats();
+                    saveToStorage();
+                    showNotification('Код скопирован в буфер обмена!');
+                })
+                .catch(err => {
+                    console.error('Ошибка копирования: ', err);
+                    showNotification('Не удалось скопировать код');
+                });
+        }
+        
+        // Отрисовка истории
+        function renderHistory() {
+            historyList.innerHTML = '';
+            
+            codeHistory.forEach(item => {
+                const li = document.createElement('li');
+                li.className = 'history-item';
+                
+                const codeSpan = document.createElement('span');
+                codeSpan.textContent = item.code;
+                
+                const timeSpan = document.createElement('span');
+                timeSpan.className = 'time';
+                timeSpan.textContent = item.timestamp;
+                
+                li.appendChild(codeSpan);
+                li.appendChild(timeSpan);
+                historyList.appendChild(li);
+            });
+        }
+        
+        // Обработчики событий
+        generateBtn.addEventListener('click', generateCode);
+        copyBtn.addEventListener('click', copyCode);
+        
+        // Генерация первого кода при загрузке
+        window.addEventListener('DOMContentLoaded', function() {
+            loadFromStorage();
+            // Генерируем начальный код
+            generateCode();
+        });
+        
+        // Горячие клавиши
+        document.addEventListener('keydown', function(event) {
+            // Ctrl+G для генерации кода
+            if (event.ctrlKey && event.key === 'g') {
+                event.preventDefault();
+                generateCode();
+            }
+            
+            // Ctrl+C для копирования кода (только если не в поле ввода)
+            if (event.ctrlKey && event.key === 'c' && !event.target.matches('input, textarea')) {
+                event.preventDefault();
+                copyCode();
+            }
+            
+            // Space для генерации кода
+            if (event.code === 'Space' && !event.target.matches('input, textarea')) {
+                event.preventDefault();
+                generateCode();
+            }
+        });
+    </script>
+</body>
+</html>
